@@ -27,8 +27,10 @@ jobs:
 
       - name: Copy portfolio file for tests
         run: |
-          mkdir -p /mnt/user-data/outputs
-          cp index.html /mnt/user-data/outputs/index.html
+          mkdir -p $HOME/user-data/outputs
+          cp index.html $HOME/user-data/outputs/index.html
 
       - name: Run portfolio tests
         run: node portfolio.test.js
+        env:
+          PORTFOLIO_FILE_PATH: file://${{ env.HOME }}/user-data/outputs/index.html

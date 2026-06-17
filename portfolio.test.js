@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 
-const FILE_PATH = 'file:///mnt/user-data/outputs/index.html';
+const FILE_PATH = process.env.PORTFOLIO_FILE_PATH || 'file:///mnt/user-data/outputs/index.html';
 
 // Simple test runner
 let passed = 0;
