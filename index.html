@@ -302,7 +302,6 @@
       border-radius: 50%;
       background: var(--caramel);
       flex-shrink: 0;
-      aria-hidden: true;
     }
     .about-right {
       display: flex;
@@ -330,16 +329,12 @@
       line-height: 1.5;
     }
 
-    /* ── EXPERIENCE ── */
-    .experience {
-      padding: 7rem 3rem;
-      background: var(--cream);
-    }
-    .exp-header { margin-bottom: 3.5rem; }
+    /* ── SKILL CARDS ── */
     .exp-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.5rem;
+      margin-top: 3rem;
     }
     .exp-card {
       background: var(--white);
@@ -348,15 +343,6 @@
       transition: border-color 0.25s;
     }
     .exp-card:hover { border-color: var(--caramel); }
-    .exp-card.featured {
-      grid-column: 1 / -1;
-      background: var(--espresso);
-      border-color: var(--caramel);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
     .exp-company {
       font-size: 0.68rem;
       letter-spacing: 0.18em;
@@ -364,7 +350,6 @@
       color: var(--caramel);
       margin-bottom: 0.5rem;
     }
-    .exp-card.featured .exp-company { color: var(--warm-mid); }
     .exp-role {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.55rem;
@@ -373,56 +358,17 @@
       line-height: 1.2;
       margin-bottom: 0.5rem;
     }
-    .exp-card.featured .exp-role { color: var(--cream); font-size: 2rem; }
-    .exp-dates {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-    .exp-card.featured .exp-dates { color: var(--warm-mid); }
     .exp-desc {
       font-size: 0.85rem;
       color: var(--muted);
       line-height: 1.75;
-      margin-top: 1rem;
+      margin-top: 0.75rem;
     }
-    .exp-card.featured .exp-desc { color: var(--linen); margin-top: 0; }
 
     /* ── SKILLS ── */
     .skills {
       padding: 7rem 3rem;
-      background: var(--espresso);
-    }
-    .skills .section-eyebrow { color: var(--warm-mid); }
-    .skills .section-heading { color: var(--cream); }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: rgba(255,255,255,0.08);
-      margin-top: 3rem;
-    }
-    .skill-cell {
-      background: var(--espresso);
-      padding: 2rem 1.75rem;
-      transition: background 0.25s;
-    }
-    .skill-cell:hover { background: var(--choco); }
-    .skill-icon {
-      font-size: 1.4rem;
-      margin-bottom: 1rem;
-      /* decorative, hidden from SR */
-    }
-    .skill-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
-      font-weight: 400;
-      color: var(--cream);
-      margin-bottom: 0.5rem;
-    }
-    .skill-desc {
-      font-size: 0.82rem;
-      color: var(--warm-mid);
-      line-height: 1.65;
+      background: var(--cream);
     }
 
     /* ── CONTACT ── */
@@ -512,15 +458,13 @@
       }
       .about, .contact { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
       .exp-grid { grid-template-columns: 1fr; }
-      .exp-card.featured { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: 1fr 1fr; }
-      .experience, .skills { padding: 5rem 1.5rem; }
+      .skills { padding: 5rem 1.5rem; }
       nav { padding: 1rem 1.5rem; }
       .nav-links { display: none; }
       footer { flex-direction: column; gap: 0.5rem; text-align: center; }
     }
     @media (max-width: 480px) {
-      .skills-grid { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: 1fr; }
       .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
     }
   </style>
@@ -535,7 +479,6 @@
     <a class="nav-logo" href="#" aria-label="Amanda Alfaro — home">Amanda Alfaro</a>
     <ul class="nav-links" role="list">
       <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -564,11 +507,11 @@
           <div class="hero-stat-label">Years in tech, QA to Director</div>
         </div>
         <div>
-          <div class="hero-stat-num">SVPG</div>
+          <div class="hero-stat-num" aria-label="SVPG — Silicon Valley Product Group">SVPG</div>
           <div class="hero-stat-label">Certified Product Masterclass 2025</div>
         </div>
         <div>
-          <div class="hero-stat-num">PSM I</div>
+          <div class="hero-stat-num" aria-label="PSM I — Professional Scrum Master">PSM I</div>
           <div class="hero-stat-label">Professional Scrum Master</div>
         </div>
       </div>
@@ -631,84 +574,40 @@
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section class="experience" id="experience" aria-labelledby="exp-heading">
-    <div class="exp-header">
-      <p class="section-eyebrow">Experience</p>
-      <h2 class="section-heading" id="exp-heading">Where I've <em>worked</em></h2>
-    </div>
-    <div class="exp-grid">
-      <div class="exp-card featured" aria-label="Current role">
-        <div>
-          <p class="exp-company">Envoc · Baton Rouge, LA · 2020–Present</p>
-          <h3 class="exp-role">Director of Project Management</h3>
-          <p class="exp-dates">April 2023 – Present · 3+ years</p>
-        </div>
-        <div>
-          <p class="exp-desc">Leading product management and project coordination across multiple concurrent client engagements at a firm known for digital identity, biometric verification, and embedded product engineering. Building operating models, driving discovery, and bridging technical and business stakeholders.</p>
-        </div>
-      </div>
-      <div class="exp-card">
-        <p class="exp-company">Envoc</p>
-        <h3 class="exp-role">Project Manager</h3>
-        <p class="exp-dates">May 2021 – April 2023 · 2 years</p>
-        <p class="exp-desc">Managed delivery across engineering teams, refined agile processes, and owned client-facing communication on complex software projects.</p>
-      </div>
-      <div class="exp-card">
-        <p class="exp-company">Envoc</p>
-        <h3 class="exp-role">Agile Business Analyst</h3>
-        <p class="exp-dates">March 2020 – May 2021 · 1 year</p>
-        <p class="exp-desc">Translated business requirements into user stories and acceptance criteria, working closely with engineering and design to close the gap between intent and implementation.</p>
-      </div>
-      <div class="exp-card">
-        <p class="exp-company">PTS Solutions, Inc.</p>
-        <h3 class="exp-role">Scrum Master / QA Engineer</h3>
-        <p class="exp-dates">Feb 2019 – Mar 2020 · 1 year</p>
-        <p class="exp-desc">Facilitated agile ceremonies, coached team members on Scrum practices, and maintained QA discipline across release cycles.</p>
-      </div>
-      <div class="exp-card">
-        <p class="exp-company">PTS Solutions, Inc.</p>
-        <h3 class="exp-role">Quality Assurance Engineer</h3>
-        <p class="exp-dates">May 2017 – Feb 2019 · 1 yr 10 mos</p>
-        <p class="exp-desc">Built test plans, executed regression suites, and worked shoulder-to-shoulder with developers to catch defects before they reached production.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- SKILLS -->
   <section class="skills" id="skills" aria-labelledby="skills-heading">
     <p class="section-eyebrow">Expertise</p>
     <h2 class="section-heading" id="skills-heading">What I bring<br /><em>to the table</em></h2>
-    <div class="skills-grid" role="list">
-      <div class="skill-cell" role="listitem">
-        <div class="skill-icon" aria-hidden="true">◈</div>
-        <div class="skill-name">Product Discovery</div>
-        <p class="skill-desc">Framing the right problems before committing engineering resources. Risk identification across value, usability, feasibility, and viability.</p>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <p class="exp-company">Discovery</p>
+        <h3 class="exp-role">Product Discovery</h3>
+        <p class="exp-desc">Framing the right problems before committing engineering resources. Risk identification across value, usability, feasibility, and viability.</p>
       </div>
-      <div class="skill-cell" role="listitem">
-        <div class="skill-icon" aria-hidden="true">◎</div>
-        <div class="skill-name">Agile Delivery</div>
-        <p class="skill-desc">PSM I certified. Experienced running sprint planning, backlog refinement, and retrospectives across cross-functional teams.</p>
+      <div class="exp-card">
+        <p class="exp-company">Delivery</p>
+        <h3 class="exp-role">Agile Delivery</h3>
+        <p class="exp-desc">PSM I certified. Experienced running sprint planning, backlog refinement, and retrospectives across cross-functional teams.</p>
       </div>
-      <div class="skill-cell" role="listitem">
-        <div class="skill-icon" aria-hidden="true">◇</div>
-        <div class="skill-name">Stakeholder Alignment</div>
-        <p class="skill-desc">Translating between technical teams and business decision-makers. Keeping clients informed without overwhelming them.</p>
+      <div class="exp-card">
+        <p class="exp-company">Communication</p>
+        <h3 class="exp-role">Stakeholder Alignment</h3>
+        <p class="exp-desc">Translating between technical teams and business decision-makers. Keeping clients informed without overwhelming them.</p>
       </div>
-      <div class="skill-cell" role="listitem">
-        <div class="skill-icon" aria-hidden="true">▷</div>
-        <div class="skill-name">User Story Writing</div>
-        <p class="skill-desc">Writing stories developers can actually build from — clear acceptance criteria, edge cases surfaced, business logic accounted for.</p>
+      <div class="exp-card">
+        <p class="exp-company">Documentation</p>
+        <h3 class="exp-role">User Story Writing</h3>
+        <p class="exp-desc">Writing stories developers can actually build from — clear acceptance criteria, edge cases surfaced, business logic accounted for.</p>
       </div>
-      <div class="skill-cell" role="listitem">
-        <div class="skill-icon" aria-hidden="true">△</div>
-        <div class="skill-name">Operating Models</div>
-        <p class="skill-desc">Building structures, rituals, and documentation that help product teams operate consistently and improve over time.</p>
+      <div class="exp-card">
+        <p class="exp-company">Operations</p>
+        <h3 class="exp-role">Operating Models</h3>
+        <p class="exp-desc">Building structures, rituals, and documentation that help product teams operate consistently and improve over time.</p>
       </div>
-      <div class="skill-cell" role="listitem">
-        <div class="skill-icon" aria-hidden="true">○</div>
-        <div class="skill-name">Technical Fluency</div>
-        <p class="skill-desc">B.S. in Computer Science from LSU. Enough engineering background to ask the right questions and know when the answers don't add up.</p>
+      <div class="exp-card">
+        <p class="exp-company">Engineering</p>
+        <h3 class="exp-role">Technical Fluency</h3>
+        <p class="exp-desc">B.S. in Computer Science from LSU. Enough engineering background to ask the right questions and know when the answers don't add up.</p>
       </div>
     </div>
   </section>
@@ -719,17 +618,17 @@
       <p class="section-eyebrow">Contact</p>
       <h2 class="section-heading" id="contact-heading">Let's <em>connect</em></h2>
       <div class="contact-links" role="list" aria-label="Contact links">
-        <a class="contact-link contact-link--first" href="https://www.linkedin.com/in/amandaalfaro/" target="_blank" rel="noopener noreferrer" aria-label="Visit Amanda Alfaro's LinkedIn profile (opens in new tab)" role="listitem">
+        <a class="contact-link contact-link--first" href="https://www.linkedin.com/in/amandahalfaro/" target="_blank" rel="noopener noreferrer" aria-label="Visit Amanda Alfaro's LinkedIn profile (opens in new tab)" role="listitem">
           <div>
             <span class="contact-link-label">LinkedIn</span>
-            linkedin.com/in/amandaalfaro
+            linkedin.com/in/amandahalfaro
           </div>
           <span aria-hidden="true">→</span>
         </a>
-        <a class="contact-link" href="mailto:hello@amandaalfaro.com" aria-label="Send email to hello at amandaalfaro dot com" role="listitem">
+        <a class="contact-link" href="mailto:amandahelenaalfaro@gmail.com" aria-label="Send email to hello at amandaalfaro dot com" role="listitem">
           <div>
             <span class="contact-link-label">Email</span>
-            hello@amandaalfaro.com
+            amandahelenaalfaro@gmail.com
           </div>
           <span aria-hidden="true">→</span>
         </a>
